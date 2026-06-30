@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mcp-toolkit-server": {
+      "command": "mcp-toolkit-server"
+    }
+  }
+}

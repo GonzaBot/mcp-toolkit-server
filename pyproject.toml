@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-toolkit-server"
+version = "0.2.0"
+description = "Servidor MCP con herramientas de ciberseguridad, red, archivos y criptografía para Claude Desktop y Claude Code."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Gonzalo D. Rodríguez de Mello", email = "tu-email@example.com" }
+]
+keywords = [
+    "mcp", "model-context-protocol", "claude", "ai-tools",
+    "cybersecurity", "ssl", "dns", "jwt", "security-audit"
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "dnspython>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/GonzaBot/mcp-toolkit-server"
+Issues = "https://github.com/GonzaBot/mcp-toolkit-server/issues"
+
+[project.scripts]
+mcp-toolkit-server = "mcp_toolkit_server.server:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_toolkit_server"]
+
+[tool.pytest.ini_options]
+markers = [
+    "network: tests que requieren conexión a internet",
+]
